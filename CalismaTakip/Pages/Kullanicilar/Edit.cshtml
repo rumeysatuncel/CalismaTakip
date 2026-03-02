@@ -1,0 +1,22 @@
+@page "{id:int}"
+@model CalismaTakip.Pages.Kullanicilar.EditModel
+
+<h2>Kullanıcı Düzenle</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="Kullanici.KullaniciID" />
+
+    <div>
+        <label>Ad Soyad</label>
+        <input asp-for="Kullanici.AdSoyad" />
+    </div>
+
+    <div>
+        <label>Email</label>
+        <input asp-for="Kullanici.Email" />
+    </div>
+
+    <br />
+    <button type="submit">Güncelle</button>
+    <a asp-page="Index">Vazgeç</a>
+</form>

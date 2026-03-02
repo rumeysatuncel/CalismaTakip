@@ -1,0 +1,26 @@
+@page
+@model CalismaTakip.Pages.Kullanicilar.CreateModel
+
+<h2>Yeni Kullanıcı Ekle</h2>
+
+<form method="post">
+    <div>
+        <label>Ad Soyad</label>
+        <input asp-for="Kullanici.AdSoyad" />
+    </div>
+
+    <div>
+        <label>Email</label>
+        <input asp-for="Kullanici.Email" />
+    </div>
+
+    <div>
+        <label>Şifre</label>
+        <input asp-for="Kullanici.SifreHash" type="password" />
+    </div>
+
+    <button type="submit">Kaydet</button>
+</form>
+
+<br />
+<a asp-page="Index">Listeye Dön</a>

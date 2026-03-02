@@ -1,0 +1,36 @@
+@page
+@model CalismaTakip.Pages.Kullanicilar.IndexModel
+
+<h2>Kullanıcı Listesi</h2>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Yeni Kullanıcı Ekle</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Ad Soyad</th>
+            <th>Email</th>
+            <th>Oluşturma Tarihi</th>
+            <th>İşlemler</th> <!-- YENİ -->
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var kullanici in Model.Kullanicilar)
+        {
+            <tr>
+                <td>@kullanici.KullaniciID</td>
+                <td>@kullanici.AdSoyad</td>
+                <td>@kullanici.Email</td>
+                <td>@kullanici.OlusturmaTarihi</td>
+                <td>
+
+                    <a asp-page="Edit" asp-route-id="@kullanici.KullaniciID">Düzenle</a> |
+                    <a asp-page="Delete" asp-route-id="@kullanici.KullaniciID">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

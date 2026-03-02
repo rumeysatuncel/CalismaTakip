@@ -1,0 +1,493 @@
+﻿@page
+
+@{
+    Layout = null;
+    var currentPage = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
+    var girisYapanAdSoyad = ViewContext.HttpContext.Session.GetString("GirisYapanAdSoyad") ?? "Kullanıcı";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ana Sayfa</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <style>
+        :root {
+            --bg-1: #ecf3ff;
+            --bg-2: #f7fbff;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --line: #dbe6ff;
+            --primary: #2563eb;
+            --primary-2: #1d4ed8;
+            --success: #059669;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --shadow: 0 12px 36px rgba(15, 23, 42, 0.09);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.12), transparent 34%),
+                radial-gradient(circle at 80% 4%, rgba(14, 165, 233, 0.1), transparent 26%),
+                linear-gradient(180deg, var(--bg-1), var(--bg-2));
+            min-height: 100vh;
+        }
+
+        .topbar-wrapper {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .topbar-inner {
+            width: min(1200px, 92%);
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 22px;
+            letter-spacing: 0.4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+            color: var(--primary);
+        }
+
+        .menu-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .menu-link {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid #d7e2ff;
+            background: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            color: #334155;
+            transition: 0.2s ease;
+        }
+
+        .menu-link:hover {
+            color: var(--primary-2);
+            border-color: #b9cdfd;
+            background: #eff6ff;
+            transform: translateY(-1px);
+        }
+
+        .menu-link.active-link {
+            color: white;
+            border-color: var(--primary-2);
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .menu-link i,
+        .logout-btn i {
+            margin-right: 8px;
+        }
+
+        .icon-home { color: #2563eb; }
+        .icon-lessons { color: #0d9488; }
+        .icon-mock { color: #d97706; }
+        .icon-exam { color: #dc2626; }
+        .icon-analytics { color: #7c3aed; }
+        .icon-logout { color: #0f172a; }
+
+        .menu-link.active-link i,
+        .logout-btn:hover i {
+            color: white;
+        }
+
+        .user-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-left: 8px;
+            padding-left: 14px;
+            border-left: 1px solid var(--line);
+        }
+
+        .logout-btn {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 10px;
+            border: 1px solid #0f172a;
+            background: #fff;
+            color: #0f172a;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .logout-btn:hover {
+            background: #0f172a;
+            color: #fff;
+        }
+
+        .content-wrapper {
+            width: min(1200px, 92%);
+            margin: 34px auto 42px;
+        }
+
+        .dashboard-title {
+            margin-bottom: 18px;
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-rows: repeat(2, minmax(180px, auto));
+            gap: 18px;
+        }
+
+        .card-box {
+            background: linear-gradient(180deg, #ffffff, #f8fbff);
+            border: 1px solid #dde7ff;
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .card-title {
+            font-size: 15px;
+            color: var(--muted);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .big-number {
+            font-size: 42px;
+            line-height: 1;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .desc {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .divider {
+            border-top: 1px dashed #d5e1fb;
+            margin: 16px 0;
+        }
+
+        .sub-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .soft-btn {
+            border-radius: 10px;
+            border: 1px solid #c7d6ff;
+            background: #eef4ff;
+            color: #1e3a8a;
+            font-weight: 600;
+            padding: 8px 12px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .soft-btn:hover {
+            background: #dce9ff;
+            color: #1d4ed8;
+        }
+
+        .accent-warning .big-number { color: var(--warning); }
+        .accent-danger .big-number { color: var(--danger); }
+        .accent-success .big-number { color: var(--success); }
+
+        .timer-card {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 100%;
+            background:
+                radial-gradient(circle at 50% 20%, rgba(37, 99, 235, 0.16), transparent 45%),
+                linear-gradient(180deg, #ffffff, #f3f8ff);
+        }
+
+        .card-bekleyen {
+            grid-column: 1;
+            grid-row: 1 / span 2;
+        }
+
+        .card-sinav {
+            grid-column: 2;
+            grid-row: 1 / span 2;
+        }
+
+        .card-aktif {
+            grid-column: 3;
+            grid-row: 1;
+        }
+
+        .card-kronometre {
+            grid-column: 3;
+            grid-row: 2;
+        }
+
+        .timer-display {
+            font-size: 44px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin: 4px 0 14px;
+            color: #0f172a;
+        }
+
+        .timer-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .timer-btn {
+            border: none;
+            border-radius: 10px;
+            padding: 9px 14px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .btn-start { background: #0f172a; }
+        .btn-pause { background: #334155; }
+        .btn-reset { background: #c2410c; }
+
+        @@media (max-width: 1100px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+
+            .topbar-inner {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .menu-area {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .user-box {
+                margin-left: 0;
+                padding-left: 0;
+                border-left: none;
+            }
+
+            .timer-card {
+                width: 100%;
+            }
+
+            .card-bekleyen,
+            .card-sinav,
+            .card-aktif,
+            .card-kronometre {
+                grid-column: auto;
+                grid-row: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar-wrapper">
+        <div class="topbar-inner">
+            <div class="logo-text">
+                <i class="bi bi-mortarboard-fill logo-icon"></i>
+                Çalışma Takip
+            </div>
+
+            <div class="menu-area">
+                <a class="menu-link @(currentPage == "/Anasayfa/AnaSayfa" ? "active-link" : "")" asp-page="/Anasayfa/AnaSayfa"><i class="bi bi-house-door-fill icon-home"></i>Ana Sayfa</a>
+                <a class="menu-link @(currentPage == "/Dersler/Index" ? "active-link" : "")" asp-page="/Dersler/Index"><i class="bi bi-journal-bookmark-fill icon-lessons"></i>Dersler</a>
+                <a class="menu-link @(currentPage == "/Denemeler/Index" ? "active-link" : "")" asp-page="/Denemeler/Index"><i class="bi bi-clipboard-data-fill icon-mock"></i>Denemeler</a>
+                <a class="menu-link @(currentPage == "/Sinavlar/Index" ? "active-link" : "")" asp-page="/Sinavlar/Index"><i class="bi bi-award-fill icon-exam"></i>Sınavlar / Ödevler</a>
+                <a class="menu-link @(currentPage == "/Analiz/Index" ? "active-link" : "")" asp-page="/Analiz/Index"><i class="bi bi-bar-chart-line-fill icon-analytics"></i>Analiz</a>
+
+                <div class="user-box">
+                    <span><strong>@girisYapanAdSoyad</strong></span>
+                    <a class="logout-btn" asp-page="/Account/Login"><i class="bi bi-box-arrow-right icon-logout"></i>Çıkış</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-wrapper">
+        <h1 class="dashboard-title">Gösterge Paneli</h1>
+
+        <section class="dashboard-grid">
+            <article class="card-box accent-warning card-bekleyen">
+                <div class="card-title"><i class="bi bi-list-check"></i>Bekleyen Ödevler</div>
+                <div class="big-number">0</div>
+                <p class="desc">Toplam bekleyen görev sayısı</p>
+                <div class="divider"></div>
+                <div class="sub-title">Tüm Ödevler</div>
+                <p class="desc">Bekleyen ödev yok</p>
+                <div class="mt-3">
+                    <a class="soft-btn" asp-page="/Sinavlar/Index">Tüm Görevleri Gör</a>
+                </div>
+            </article>
+
+            <article class="card-box accent-danger card-sinav">
+                <div class="card-title"><i class="bi bi-calendar-event"></i>Yaklaşan Sınavlar</div>
+                <div class="big-number">0</div>
+                <p class="desc">Yakın tarihteki sınav sayısı</p>
+                <div class="divider"></div>
+                <div class="sub-title">Tüm Sınavlar</div>
+                <p class="desc">Yaklaşan sınav yok</p>
+                <div class="mt-3">
+                    <a class="soft-btn" asp-page="/Sinavlar/Index">Tüm Sınavları Gör</a>
+                </div>
+            </article>
+
+            <article class="card-box accent-success card-aktif">
+                <div class="card-title"><i class="bi bi-journal-text"></i>Aktif Dersler</div>
+                <div class="big-number">0</div>
+                <p class="desc">Toplam aktif ders sayısı</p>
+            </article>
+
+            <article class="card-box timer-card card-kronometre">
+                <div class="card-title justify-content-center"><i class="bi bi-stopwatch"></i>Kronometre</div>
+                <div id="timerDisplay" class="timer-display">00:00:00</div>
+                <div class="timer-actions">
+                    <button id="btnStart" class="timer-btn btn-start" type="button">Başlat</button>
+                    <button id="btnPause" class="timer-btn btn-pause" type="button">Duraklat</button>
+                    <button id="btnReset" class="timer-btn btn-reset" type="button">Sıfırla</button>
+                </div>
+            </article>
+        </section>
+    </div>
+
+    <script>
+        const timerDisplay = document.getElementById("timerDisplay");
+        const btnStart = document.getElementById("btnStart");
+        const btnPause = document.getElementById("btnPause");
+        const btnReset = document.getElementById("btnReset");
+        const storageKey = "calismaTakipKronometreState";
+
+        let elapsedMs = 0;
+        let startedAt = null;
+        let intervalId = null;
+
+        function formatTime(ms) {
+            const totalSeconds = Math.floor(ms / 1000);
+            const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
+            const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+            const seconds = String(totalSeconds % 60).padStart(2, "0");
+            return `${hours}:${minutes}:${seconds}`;
+        }
+
+        function saveState() {
+            const state = { elapsedMs, startedAt };
+            localStorage.setItem(storageKey, JSON.stringify(state));
+        }
+
+        function loadState() {
+            const raw = localStorage.getItem(storageKey);
+            if (!raw) return;
+
+            try {
+                const state = JSON.parse(raw);
+                elapsedMs = Number(state.elapsedMs) || 0;
+                startedAt = state.startedAt ? Number(state.startedAt) : null;
+            } catch {
+                elapsedMs = 0;
+                startedAt = null;
+            }
+        }
+
+        function updateButtons() {
+            const running = startedAt !== null;
+            btnStart.disabled = running;
+            btnPause.disabled = !running;
+        }
+
+        function startTicker() {
+            if (intervalId) return;
+            intervalId = setInterval(render, 250);
+        }
+
+        function stopTicker() {
+            if (!intervalId) return;
+            clearInterval(intervalId);
+            intervalId = null;
+        }
+
+        function render() {
+            const runningMs = startedAt ? Date.now() - startedAt : 0;
+            timerDisplay.textContent = formatTime(elapsedMs + runningMs);
+            updateButtons();
+        }
+
+        btnStart.addEventListener("click", () => {
+            if (startedAt) return;
+            startedAt = Date.now();
+            startTicker();
+            saveState();
+            render();
+        });
+
+        btnPause.addEventListener("click", () => {
+            if (!startedAt) return;
+            elapsedMs += Date.now() - startedAt;
+            startedAt = null;
+            stopTicker();
+            saveState();
+            render();
+        });
+
+        btnReset.addEventListener("click", () => {
+            elapsedMs = 0;
+            startedAt = null;
+            stopTicker();
+            saveState();
+            render();
+        });
+
+        loadState();
+        if (startedAt) startTicker();
+        render();
+    </script>
+</body>
+</html>
+

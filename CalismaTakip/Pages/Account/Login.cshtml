@@ -1,0 +1,213 @@
+﻿@* Bu dosyanın bir Razor Page olduğunu belirtir. *@
+@page
+@* Sayfanın bağlı olduğu PageModel sınıfını tanımlar. *@
+@model CalismaTakip.Pages.Account.LoginModel
+@{
+    @* Bu sayfada ortak layout kullanılmamasını sağlar. *@
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+@* Türkçe karakterlerin doğru görüntülenmesi için UTF-8 tanımı. *@
+<meta charset="utf-8" />
+@* Tarayıcı sekmesinde görünecek başlık. *@
+<title>Çalışma Takip</title>
+
+@* Bootstrap stil dosyası. *@
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+@* Bootstrap ikon seti. *@
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+<style>
+body {
+background-color: #f3f4f6;
+margin: 0;
+font-family: 'Segoe UI', sans-serif;
+ }
+
+.wrapper {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+ }
+
+.main-title {
+font-weight: 800;
+font-size: 32px;
+margin-bottom: 30px;
+color: #1e293b;
+display: flex;
+align-items: center;
+gap: 12px;
+ }
+
+.main-title .logo-icon {
+font-size: 42px;
+color: #2563eb;
+}
+
+.auth-card {
+width: 100%;
+max-width: 520px;
+padding: 45px;
+border-radius: 20px;
+background: white;
+box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+ }
+
+.tab-container {
+display: flex;
+border: 1px solid #e5e7eb;
+border-radius: 12px;
+overflow: hidden;
+margin-bottom: 25px;
+ }
+
+.tab-container button {
+flex: 1;
+border: none;
+padding: 12px;
+font-weight: 600;
+cursor: pointer;
+background-color: #f1f5f9;
+ }
+
+.tab-container button.active-tab {
+background-color: #406ccb;
+color: white;
+ }
+
+.form-control {
+border-radius: 12px;
+padding: 12px;
+ }
+
+.btn-submit {
+background-color: #406ccb;
+color: white;
+border-radius: 12px;
+padding: 12px;
+ }
+
+.btn-submit:hover {
+background-color: #406ccb;
+ }
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<div class="main-title">
+ <i class="bi bi-mortarboard-fill logo-icon"></i>
+ Çalışma Takip
+</div>
+
+<div class="auth-card">
+
+@* Giriş/Kayıt sekme butonları. *@
+<div class="tab-container">
+<button type="button" id="btnLogin" class="active-tab">Giriş Yap</button>
+<button type="button" id="btnRegister">Kayıt Ol</button>
+</div>
+
+@* Form verilerini POST ile sunucuya gönderir. *@
+<form method="post">
+
+@* Sunucu tarafı doğrulama hatalarını toplu gösterir. *@
+<div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+@* Kayıt modunda açılan ad soyad alanı. *@
+<div class="mb-3" id="nameField" style="display:none;">
+<label>Ad Soyad</label>
+<input asp-for="AdSoyad"
+class="form-control"
+placeholder="Ad Soyad giriniz" />
+</div>
+
+<div class="mb-3">
+<label>E-posta</label>
+<input asp-for="Email"
+class="form-control"
+placeholder="ornek@email.com" />
+</div>
+
+<div class="mb-3">
+<label>Şifre</label>
+<input asp-for="Sifre"
+type="password"
+class="form-control"
+placeholder="En az 6 karakter giriniz" />
+</div>
+
+@* Kayıt modunda açılan şifre tekrar alanı. *@
+<div class="mb-3" id="confirmField" style="display:none;">
+<label>Şifre Tekrar</label>
+<input asp-for="SifreTekrar"
+type="password"
+class="form-control"
+placeholder="Şifrenizi tekrar giriniz" />
+</div>
+
+@* Tek submit butonu; değerine göre Giris/Kayit işlemi belirlenir. *@
+<button type="submit"
+name="Islem"
+value="Giris"
+id="submitButton"
+class="btn btn-submit w-100">
+ Devam Et
+</button>
+
+</form>
+
+</div>
+</div>
+
+<script>
+// Sekme ve form alanı eleman referanslarını alır.
+const btnLogin = document.getElementById("btnLogin");
+const btnRegister = document.getElementById("btnRegister");
+const nameField = document.getElementById("nameField");
+const confirmField = document.getElementById("confirmField");
+const submitButton = document.getElementById("submitButton");
+
+// Formu giriş moduna geçirir.
+function showLogin() {
+btnLogin.classList.add("active-tab");
+btnRegister.classList.remove("active-tab");
+nameField.style.display = "none";
+confirmField.style.display = "none";
+submitButton.value = "Giris";
+}
+
+// Formu kayıt moduna geçirir.
+function showRegister() {
+btnRegister.classList.add("active-tab");
+btnLogin.classList.remove("active-tab");
+nameField.style.display = "block";
+confirmField.style.display = "block";
+submitButton.value = "Kayit";
+}
+
+// Sekme butonlarına tıklama olaylarını bağlar.
+btnLogin.addEventListener("click", showLogin);
+btnRegister.addEventListener("click", showRegister);
+
+@* Sunucudan kayıt modu bilgisine göre başlangıç görünümünü belirler. *@
+@if (Model.KayitModu)
+ {
+<text>showRegister();</text>
+ }
+else
+ {
+<text>showLogin();</text>
+ }
+</script>
+
+</body>
+</html>

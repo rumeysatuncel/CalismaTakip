@@ -1,0 +1,15 @@
+@page "{id:int}"
+@model CalismaTakip.Pages.Kullanicilar.DeleteModel
+
+<h2>Kullanıcıyı Sil</h2>
+
+<h3>Silmek istediğine emin misin?</h3>
+
+<div>
+    <strong>@Model.Kullanici?.AdSoyad</strong>
+</div>
+
+<form method="post">
+    <button type="submit">Evet, Sil</button>
+    <a asp-page="Index">Vazgeç</a>
+</form>
